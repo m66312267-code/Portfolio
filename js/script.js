@@ -3,13 +3,13 @@
 
   var root = document.documentElement;
   var THEME_KEY = "portfolio-theme";
-  var LANG_KEY = "portfolio-lang";
 
   /* ---------------- Theme (dark default) ---------------- */
   var themeToggle = document.getElementById("themeToggle");
 
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
+    themeToggle.checked = theme === "light";
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
   }
 
@@ -19,42 +19,8 @@
     applyTheme(saved === "light" ? "light" : "dark");
   })();
 
-  themeToggle.addEventListener("click", function () {
-    var current = root.getAttribute("data-theme");
-    applyTheme(current === "dark" ? "light" : "dark");
-  });
-
-  /* ---------------- Language (English default) ---------------- */
-  var langToggle = document.getElementById("langToggle");
-  var langLabel = document.getElementById("langLabel");
-
-  function applyLanguage(lang) {
-    root.setAttribute("lang", lang);
-    root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-
-    document.querySelectorAll("[data-en]").forEach(function (el) {
-      var value = lang === "ar" ? el.getAttribute("data-ar") : el.getAttribute("data-en");
-      if (value !== null) el.textContent = value;
-    });
-
-    document.querySelectorAll("[data-en-ph]").forEach(function (el) {
-      var value = lang === "ar" ? el.getAttribute("data-ar-ph") : el.getAttribute("data-en-ph");
-      if (value !== null) el.setAttribute("placeholder", value);
-    });
-
-    langLabel.textContent = lang === "ar" ? "EN" : "عربي";
-    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
-  }
-
-  (function initLanguage() {
-    var saved = null;
-    try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
-    applyLanguage(saved === "ar" ? "ar" : "en");
-  })();
-
-  langToggle.addEventListener("click", function () {
-    var current = root.getAttribute("lang") === "ar" ? "en" : "ar";
-    applyLanguage(current);
+  themeToggle.addEventListener("change", function () {
+    applyTheme(themeToggle.checked ? "light" : "dark");
   });
 
   /* ---------------- Mobile menu ---------------- */
@@ -63,11 +29,13 @@
 
   menuToggle.addEventListener("click", function () {
     navLinks.classList.toggle("open");
+    menuToggle.classList.toggle("open");
   });
 
   navLinks.querySelectorAll("a").forEach(function (link) {
     link.addEventListener("click", function () {
       navLinks.classList.remove("open");
+      menuToggle.classList.remove("open");
     });
   });
 
