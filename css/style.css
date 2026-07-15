@@ -154,8 +154,9 @@ html[data-theme="light"] .icon-moon { display: block; }
   background-image: linear-gradient(to bottom, var(--border), var(--surface));
   box-shadow: 0 1px 1px rgba(255,255,255,.06);
   font-size: 1.3em; cursor: pointer; flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
 }
-.toggle-checkbox { appearance: none; position: absolute; z-index: 1; border-radius: inherit; width: 100%; height: 100%; font: inherit; opacity: 0; cursor: pointer; margin: 0; }
+.toggle-checkbox { appearance: none; position: absolute; z-index: 1; border-radius: inherit; width: 100%; height: 100%; font: inherit; opacity: 0; cursor: pointer; margin: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .toggle-container {
   display: flex; align-items: center; position: relative;
   border-radius: .375em; width: 3em; height: 1.5em;
@@ -576,6 +577,7 @@ html[dir="rtl"] .contact-link:hover { transform: translateX(-4px); }
   .menu-toggle { display: flex; }
   .icon-btn span:not(.chip-icon) { display: none; }
   .icon-btn { width: 38px; justify-content: center; padding: 0; }
+  .toggle-wrapper { font-size: 1.05em; }
   .skills-grid, .services-grid { grid-template-columns: 1fr; }
   .hero-title { font-size: clamp(2.1rem, 10vw, 2.6rem); }
   .hero-cta .btn { flex: 1; justify-content: center; text-align: center; }
